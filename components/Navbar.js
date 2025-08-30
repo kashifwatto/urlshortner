@@ -14,7 +14,7 @@ export default function Navbar() {
                 <li><Link href="/contact">Contact Us</Link>  </li>
                 <li className='gap-3 flex'>
                     <button className='bg-purple-400 shadow-lg rounded-lg font-bold p-3 py-1'><Link href="/shorten">Try Now</Link></button>
-                    <button className='bg-purple-400 shadow-lg rounded-lg font-bold p-3 py-1'><Link href="/">GitHub</Link></button>
+                    <button className='bg-purple-400 shadow-lg rounded-lg font-bold p-3 py-1'><a href="https://github.com/kashifwatto/urlshortner" target='_blank'>GitHub</a></button>
                 </li>
 
             </ul>

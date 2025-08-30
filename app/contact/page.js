@@ -1,8 +1,45 @@
+"use client"
 import Link from 'next/link'
-import React from 'react'
+
+
+import React, { useState } from 'react'
 
 
 export default function page() {
+  const [name, setname] = useState('');
+  const [email, setemail] = useState('');
+  const [message, setmessage] = useState('');
+  const [contact, contacted] = useState(false);
+  const sendmessage = (e) => {
+    e.preventDefault();
+    const myHeaders = new Headers();
+    myHeaders.append("Content-Type", "application/json");
+
+    const raw = JSON.stringify({
+      "name": name,
+      "email": email,
+      "message": message
+    });
+
+    const requestOptions = {
+      method: "POST",
+      headers: myHeaders,
+      body: raw,
+      redirect: "follow"
+    };
+
+    fetch("/api/contact", requestOptions)
+      .then((response) => response.text())
+      .then((result) => {
+        setname("")
+        setemail("")
+        setmessage("")
+        contacted(true)
+
+      })
+      .catch((error) => console.error(error));
+
+  }
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl w-full space-y-8">
@@ -15,8 +52,8 @@ export default function page() {
         </div>
 
         {/* Contact Form */}
-        <div className="bg-white shadow-lg rounded-lg p-6 sm:p-8">
-          <form className="space-y-6">
+        <form  onSubmit={sendmessage}>
+          <div className="bg-white shadow-lg rounded-lg p-6 sm:p-8 flex gap-3 flex-col" >
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-gray-700">
                 Name
@@ -28,6 +65,8 @@ export default function page() {
                 className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                 placeholder="Your Name"
                 required
+                value={name}
+                onChange={e => { setname(e.target.value) }}
               />
             </div>
             <div>
@@ -41,6 +80,8 @@ export default function page() {
                 className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                 placeholder="Your Email"
                 required
+                value={email}
+                onChange={e => { setemail(e.target.value) }}
               />
             </div>
             <div>
@@ -54,18 +95,28 @@ export default function page() {
                 className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                 placeholder="Your Message"
                 required
+                value={message}
+                onChange={e => { setmessage(e.target.value) }}
               ></textarea>
             </div>
             <div>
               <button
                 type="submit"
-                className="w-full bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300"
+                className="w-full cursor-pointer bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300"
+               
               >
                 Send Message
               </button>
             </div>
-          </form>
-        </div>
+            <div>
+              {contact ? <code>
+                Thanks for contacting us
+                
+              </code> : ''}
+            </div>
+
+          </div>
+        </form>
 
         {/* Contact Information */}
         <div className="text-center">
